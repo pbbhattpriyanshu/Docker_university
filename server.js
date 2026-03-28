@@ -1,4 +1,5 @@
 const express = require("express");
+require("dotenv").config();
 const app = express();
 const path = require("path");
 const MongoClient = require("mongodb").MongoClient;
@@ -7,7 +8,7 @@ const PORT = 5050;
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
-const MONGO_URL = "mongodb+srv://bhattpriyanshupcm007_db_user:ikHo0EiRlewzNdyp@docker01.7ii3vzb.mongodb.net/XYZ_University";
+const MONGO_URL = process.env.MONGO_URI;
 const client = new MongoClient(MONGO_URL);
 
 //GET all users
